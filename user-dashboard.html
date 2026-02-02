@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - CUET Memories</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/user-dashboard.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2 class="sidebar-logo">🎓 CUET Memories</h2>
+        </div>
+        
+        <div class="user-profile-card">
+            <div class="user-avatar">
+                <span id="userInitials">U</span>
+            </div>
+            <h3 class="user-name" id="userName">User Name</h3>
+            <p class="user-dept" id="userDept">Department & Batch</p>
+            
+            <div class="user-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalUserMemories">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="approvedMemories">0</span>
+                    <span class="stat-label">Approved</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="pendingMemories">0</span>
+                    <span class="stat-label">Pending</span>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-section="my-memories">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>My Memories</span>
+            </a>
+            <a href="#" class="nav-item" data-section="create-new">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Create New</span>
+            </a>
+            <a href="#" class="nav-item" data-section="profile">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Profile Settings</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <a href="index.html#gallery-section" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <span>View Memories</span>
+            </a>
+            <a href="index.html" class="nav-item home-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>Back to Home</span>
+            </a>
+            <button class="nav-item logout-btn" id="logoutBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1 class="page-title">My Dashboard</h1>
+                <p class="page-subtitle">Manage your CUET memories</p>
+            </div>
+            <div class="header-right">
+                <button class="btn-primary" onclick="showSection('create-new')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>New Memory</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Overview Section -->
+        <section id="dashboard-section" class="content-section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #0A9396, #005F73);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-number" id="dashTotalMemories">0</h3>
+                        <p class="stat-label">Total Memories</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #2ECC71, #27AE60);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-number" id="dashApprovedMemories">0</h3>
+                        <p class="stat-label">Approved</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #EE9B00, #CA6702);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-number" id="dashPendingMemories">0</h3>
+                        <p class="stat-label">Pending Review</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #E74C3C, #C0392B);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-number" id="dashRejectedMemories">0</h3>
+                        <p class="stat-label">Rejected</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-activity">
+                <h2 class="section-title">Recent Activity</h2>
+                <div id="recentActivityList" class="activity-list">
+                    <!-- Activity items will be inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- My Memories Section -->
+        <section id="my-memories-section" class="content-section">
+            <div class="section-actions">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">All</button>
+                    <button class="filter-tab" data-filter="approved">Approved</button>
+                    <button class="filter-tab" data-filter="pending">Pending</button>
+                    <button class="filter-tab" data-filter="rejected">Rejected</button>
+                </div>
+                <div class="search-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="searchMemories" placeholder="Search memories...">
+                </div>
+            </div>
+
+            <div id="memoriesGrid" class="memories-grid">
+                <!-- Memory cards will be inserted here -->
+            </div>
+        </section>
+
+        <!-- Create New Memory Section -->
+        <section id="create-new-section" class="content-section">
+            <div class="form-card">
+                <h2 class="section-title">Create New Memory</h2>
+                <p class="section-description">Share a memorable moment from CUET campus</p>
+                
+                <form id="createMemoryForm" class="memory-form">
+                    <div class="form-group">
+                        <label for="newMemoryTitle">Memory Title *</label>
+                        <input type="text" id="newMemoryTitle" placeholder="e.g., My First Day at CUET" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="newMemoryLocation">Location *</label>
+                            <select id="newMemoryLocation" required>
+                                <option value="">Select a location...</option>
+                                <option value="Central Library">Central Library</option>
+                                <option value="Zero Point">Zero Point</option>
+                                <option value="Shaheed Minar">Shaheed Minar</option>
+                                <option value="TSC Area">TSC Area</option>
+                                <option value="Cafeteria">Cafeteria</option>
+                                <option value="Academic Building 1">Academic Building 1</option>
+                                <option value="Cricket Field">Cricket Field</option>
+                                <option value="Boys Hostel">Boys Hostel</option>
+                                <option value="Girls Hostel">Girls Hostel</option>
+                                <option value="Medical Center">Medical Center</option>
+                                <option value="Admin Building">Admin Building</option>
+                                <option value="Aukland Point">Aukland Point</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="newMemoryDate">Date (Optional)</label>
+                            <input type="date" id="newMemoryDate">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="newMemoryStory">Your Story *</label>
+                        <textarea id="newMemoryStory" rows="6" placeholder="Share your memory in detail..." required></textarea>
+                        <span class="char-count"><span id="storyCharCount">0</span>/500 characters</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Upload Image (Optional)</label>
+                        <div class="file-upload-area" id="createDropZone">
+                            <input type="file" id="newMemoryImage" accept="image/*" class="file-input">
+                            <div class="upload-content">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                                <span class="upload-text">Drag & drop or <strong>click to browse</strong></span>
+                                <span class="upload-hint">JPG, PNG, GIF up to 5MB</span>
+                            </div>
+                            <div class="file-preview" id="createFilePreview" style="display: none;">
+                                <img id="createPreviewImage" src="" alt="Preview">
+                                <button type="button" class="remove-file" id="createRemoveFile">&times;</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 2L11 13"></path>
+                                <path d="M22 2l-7 20-4-9-9-4 20-7z"></path>
+                            </svg>
+                            <span>Submit Memory</span>
+                        </button>
+                        <button type="reset" class="btn-secondary">Clear Form</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Profile Settings Section -->
+        <section id="profile-section" class="content-section">
+            <div class="form-card">
+                <h2 class="section-title">Profile Settings</h2>
+                <p class="section-description">Update your personal information</p>
+                
+                <form id="profileForm" class="profile-form">
+                    <div class="form-group">
+                        <label for="profileName">Full Name *</label>
+                        <input type="text" id="profileName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profileEmail">Email *</label>
+                        <input type="email" id="profileEmail" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profileDept">Department & Batch *</label>
+                        <input type="text" id="profileDept" placeholder="e.g., CSE 2021" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profilePassword">New Password (Leave blank to keep current)</label>
+                        <input type="password" id="profilePassword" placeholder="••••••••">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Save Changes</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Edit Memory Modal -->
+    <div class="modal-overlay" id="editMemoryModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Edit Memory</h2>
+                <button class="modal-close" id="closeEditModal">&times;</button>
+            </div>
+            <form id="editMemoryForm" class="memory-form">
+                <input type="hidden" id="editMemoryId">
+                
+                <div class="form-group">
+                    <label for="editMemoryTitle">Memory Title *</label>
+                    <input type="text" id="editMemoryTitle" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editMemoryLocation">Location *</label>
+                    <select id="editMemoryLocation" required>
+                        <option value="">Select a location...</option>
+                        <option value="Central Library">Central Library</option>
+                        <option value="Zero Point">Zero Point</option>
+                        <option value="Shaheed Minar">Shaheed Minar</option>
+                        <option value="TSC Area">TSC Area</option>
+                        <option value="Cafeteria">Cafeteria</option>
+                        <option value="Academic Building 1">Academic Building 1</option>
+                        <option value="Cricket Field">Cricket Field</option>
+                        <option value="Boys Hostel">Boys Hostel</option>
+                        <option value="Girls Hostel">Girls Hostel</option>
+                        <option value="Medical Center">Medical Center</option>
+                        <option value="Admin Building">Admin Building</option>
+                        <option value="Aukland Point">Aukland Point</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editMemoryStory">Your Story *</label>
+                    <textarea id="editMemoryStory" rows="6" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Current Image</label>
+                    <div id="editCurrentImage" class="current-image"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Upload New Image (Optional)</label>
+                    <div class="file-upload-area" id="editDropZone">
+                        <input type="file" id="editMemoryImage" accept="image/*" class="file-input">
+                        <div class="upload-content">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <span class="upload-text">Upload new image</span>
+                        </div>
+                        <div class="file-preview" id="editFilePreview" style="display: none;">
+                            <img id="editPreviewImage" src="" alt="Preview">
+                            <button type="button" class="remove-file" id="editRemoveFile">&times;</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Update Memory</span>
+                    </button>
+                    <button type="button" class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteConfirmModal">
+        <div class="modal small">
+            <div class="modal-header">
+                <h2>Delete Memory?</h2>
+                <button class="modal-close" id="closeDeleteModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this memory? This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-danger" id="confirmDeleteBtn">Delete</button>
+                <button class="btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <span class="toast-icon" id="toastIcon">✅</span>
+            <span class="toast-message" id="toastMessage">Success!</span>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="js/user-dashboard.js"></script>
+</body>
+</html>

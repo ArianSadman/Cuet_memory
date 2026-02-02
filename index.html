@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUET Memories — Map-based Campus Stories</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet.js - Map Engine -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Leaflet Fullscreen -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.fullscreen/3.0.0/Control.FullScreen.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.fullscreen/3.0.0/Control.FullScreen.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-bg">
+    <!-- Page Decoration Elements -->
+    <div class="page-decoration">
+        <div class="deco-circle circle-1"></div>
+        <div class="deco-circle circle-2"></div>
+        <div class="deco-circle circle-3"></div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <h2>🎓 Echoes Of CUET</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#map-section">Map</a></li>
+                <li><a href="#gallery-section">Gallery</a></li>
+                <li><a href="#about-section">About</a></li>
+                <li class="auth-links">
+                    <a href="login.html" class="btn-nav">Login</a>
+                    <a href="register.html" class="btn-nav-outline">Register</a>
+                </li>
+                <li class="user-links" style="display: none;">
+                    <a href="user-dashboard.html" class="btn-nav-outline">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 4px;">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                        Dashboard
+                    </a>
+                    <button id="logoutBtn" class="btn-nav" style="background: #E74C3C; border-color: #E74C3C;">Logout</button>
+                </li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal glass-modal">
+            <button class="modal-close" id="closeLoginModal">&times;</button>
+            <div class="modal-header">
+                <h2>Welcome Back</h2>
+                <p>Login to share your CUET memories</p>
+            </div>
+            <form class="auth-form" id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Login</button>
+            </form>
+            <div class="modal-footer">
+                <p>Don't have an account? <a href="#" id="showRegister">Register</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal glass-modal">
+            <button class="modal-close" id="closeRegisterModal">&times;</button>
+            <div class="modal-header">
+                <h2>Join CUET Memories</h2>
+                <p>Create an account to share your stories</p>
+            </div>
+            <form class="auth-form" id="registerForm">
+                <div class="form-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="regDept">Department & Batch</label>
+                    <input type="text" id="regDept" placeholder="e.g., CSE 2021" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Create Account</button>
+            </form>
+            <div class="modal-footer">
+                <p>Already have an account? <a href="#" id="showLogin">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-background">
+            <img src="Photos/Screenshot 2026-01-25 003618.png" alt="CUET Campus" loading="lazy">
+            <div class="hero-overlay"></div>
+        </div>
+        
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">✨ Campus Storytelling Platform</div>
+                <h1 class="hero-title">Every Corner Has a Story</h1>
+                <p class="hero-tagline">Explore real memories shared by CUET students & alumni</p>
+                <p class="hero-description">
+                    Discover the heart and soul of Chittagong University of Engineering & Technology. 
+                    Share your memories, explore iconic places, and connect with the stories that make our campus special.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#map-section" class="btn-primary">
+                        <span>🗺️ Explore Map</span>
+                    </a>
+                    <!-- Share Memory button removed -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="scroll-indicator">
+            <span>Scroll to explore</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Horizontal Places Gallery -->
+    <section class="places-gallery-section">
+        <div class="container">
+            <h3 class="gallery-title">Iconic CUET Places</h3>
+            <div class="places-scroll-horizontal">
+                        <div class="place-card-vertical" data-place="Central Shaheed Minar">
+                            <img src="https://via.placeholder.com/280x180/FF2D75/FFFFFF?text=Shaheed+Minar" alt="Central Shaheed Minar">
+                            <div class="place-overlay-horizontal">
+                                <h4>Central Shaheed Minar</h4>
+                                <p>The symbol of remembrance and national pride at the heart of CUET</p>
+                            </div>
+                        </div>
+                        
+                        <div class="place-card-horizontal" data-place="Academic Building 1">
+                            <img src="https://via.placeholder.com/280x180/16191C/FFFFFF?text=Academic+Building" alt="Academic Building">
+                            <div class="place-overlay-horizontal">
+                                <h4>Academic Building 1</h4>
+                                <p>Where knowledge meets innovation and dreams take shape</p>
+                            </div>
+                        </div>
+                        
+                        <div class="place-card-horizontal" data-place="Central Library">
+                            <img src="https://via.placeholder.com/280x180/FF2D75/FFFFFF?text=Library" alt="Central Library">
+                            <div class="place-overlay-horizontal">
+                                <h4>Central Library</h4>
+                                <p>A sanctuary of wisdom housing thousands of precious resources</p>
+                            </div>
+                        </div>
+                        
+                        <div class="place-card-horizontal" data-place="Zero Point">
+                            <img src="https://via.placeholder.com/280x180/16191C/FFFFFF?text=Zero+Point" alt="Zero Point">
+                            <div class="place-overlay-horizontal">
+                                <h4>Zero Point</h4>
+                                <p>The iconic meeting spot and social hub of campus life</p>
+                            </div>
+                        </div>
+                        
+                        <div class="place-card-horizontal" data-place="TSC Area">
+                            <img src="https://via.placeholder.com/280x180/FF2D75/FFFFFF?text=TSC" alt="TSC">
+                            <div class="place-overlay-horizontal">
+                                <h4>TSC Area</h4>
+                                <p>Where friends gather and memories are made every day</p>
+                            </div>
+                        </div>
+                        
+                        <div class="place-card-horizontal" data-place="Admin Building">
+                            <img src="https://via.placeholder.com/280x180/16191C/FFFFFF?text=Admin+Building" alt="Admin Building">
+                            <div class="place-overlay-horizontal">
+                                <h4>Admin Building</h4>
+                                <p>The administrative heart of our beloved university</p>
+                            </div>
+                        </div>
+                        
+                        <div class="place-card-horizontal" data-place="Boys Hostel">
+                            <img src="https://via.placeholder.com/280x180/FF2D75/FFFFFF?text=Boys+Hostel" alt="Boys Hostel">
+                            <div class="place-overlay-horizontal">
+                                <h4>Boys Hostel</h4>
+                                <p>Home away from home, where lifelong friendships begin</p>
+                            </div>
+                        </div>
+                        
+                        <div class="place-card-horizontal" data-place="Girls Hostel">
+                            <img src="https://via.placeholder.com/280x180/16191C/FFFFFF?text=Girls+Hostel" alt="Girls Hostel">
+                            <div class="place-overlay-horizontal">
+                                <h4>Girls Hostel</h4>
+                                <p>A safe haven and community for our female students</p>
+                            </div>
+                        </div>
+                        
+                        <div class="place-card-horizontal" data-place="Cafeteria">
+                            <img src="https://via.placeholder.com/280x180/FF2D75/FFFFFF?text=Cafeteria" alt="Cafeteria">
+                            <div class="place-overlay-horizontal">
+                                <h4>Cafeteria</h4>
+                                <p>Fueling students with food, laughter, and late-night conversations</p>
+                            </div>
+                        </div>
+                        
+                        <div class="place-card-horizontal" data-place="Aukland Point">
+                            <img src="https://via.placeholder.com/280x180/16191C/FFFFFF?text=Aukland+Point" alt="Aukland Point">
+                            <div class="place-overlay-horizontal">
+                                <h4>Aukland Point</h4>
+                                <p>Nature's retreat within campus, perfect for peaceful moments</p>
+                            </div>
+                        </div>
+                        
+                        <div class="place-card-horizontal" data-place="Cricket Field">
+                            <img src="https://via.placeholder.com/280x180/FF2D75/FFFFFF?text=Cricket+Field" alt="Cricket Field">
+                            <div class="place-overlay-horizontal">
+                                <h4>Cricket Field</h4>
+                                <p>Where champions are made and team spirit comes alive</p>
+                            </div>
+                        </div>
+                        
+                        <div class="place-card-horizontal" data-place="Medical Center">
+                            <img src="https://via.placeholder.com/280x180/16191C/FFFFFF?text=Medical+Center" alt="Medical Center">
+                            <div class="place-overlay-horizontal">
+                                <h4>Medical Center</h4>
+                                <p>Caring for our students' health and wellbeing</p>
+                            </div>
+                        </div>
+                        <div class="place-card-horizontal" data-place="Medical Center">
+                            <img src="https://via.placeholder.com/280x180/FF2D75/FFFFFF?text=Medical+Center" alt="Medical Center">
+                            <div class="place-overlay-horizontal">
+                                <h4>Medical Center</h4>
+                                <p>Caring for our students' health and wellbeing</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="map-section" class="map-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">🗺️ Explore CUET Memories</h2>
+                <p class="section-description">Click on markers to discover stories shared by students across our beautiful campus</p>
+                <p class="map-note">📍 Viewing is public. <a href="#" class="login-trigger">Login</a> to share your own memory.</p>
+            </div>
+            
+            <div class="map-wrapper">
+                <div id="map"></div>
+                
+                <!-- Animated Memory Popup -->
+                <div id="place-card" class="place-card hidden">
+                    <button class="place-card-close" onclick="closePlaceCard()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                    
+                    <div id="place-card-content">
+                        <!-- Dynamic content will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery-section" class="gallery-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">📸 Memory Gallery</h2>
+                <p class="section-description">Browse through cherished moments from our campus community</p>
+            </div>
+            
+            <div class="gallery-container">
+                <button class="gallery-nav gallery-prev" id="galleryPrev" aria-label="Previous">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                </button>
+                
+                <div class="gallery-track" id="galleryTrack">
+                    <!-- Memory cards will be dynamically inserted -->
+                </div>
+                
+                <button class="gallery-nav gallery-next" id="galleryNext" aria-label="Next">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload CTA Section -->
+    <section class="upload-cta-section">
+        <div class="container" style="text-align: center; padding: 4rem 0;">
+            <div class="cta-card" style="background: var(--black-elevated); border: 2px dashed rgba(255, 45, 117, 0.4); border-radius: 24px; padding: 3rem; display: inline-block; max-width: 600px; width: 90%; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);">
+                <div class="cta-icon" style="margin-bottom: 1.5rem;">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--vibrant-pink)" stroke-width="1.5">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                </div>
+                <h3 style="font-size: 1.8rem; margin-bottom: 1rem; color: var(--white-soft);">Share your own story</h3>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">Every memory adds a piece to our campus puzzle. Click below to pin your special moment on the map.</p>
+                <a href="memories.html#submit-section" class="btn-nav" style="padding: 1rem 2.5rem; font-size: 1.1rem; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.8rem;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 5v14M5 12h14"></path>
+                    </svg>
+                    <span>Upload Memory</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about-section" class="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <h2 class="section-title">About CUET Memories</h2>
+                    <p>CUET Memories is a community-driven platform that preserves the stories, experiences, and moments that make Chittagong University of Engineering & Technology special.</p>
+                    <p>Every marker on our map represents a real memory shared by a real student or alumnus. From late-night library sessions to victory celebrations at the cricket field, these stories capture the essence of campus life.</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalMemories">150+</span>
+                            <span class="stat-label">Memories Shared</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalContributors">80+</span>
+                            <span class="stat-label">Contributors</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalLocations">25+</span>
+                            <span class="stat-label">Locations</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="Photos/Screenshot 2026-01-25 003618.png" alt="CUET Campus" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>🎓 Echoes Of CUET</h3>
+                    <p>Preserving stories, celebrating moments, connecting generations of CUETians.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#map-section">Explore Map</a></li>
+                        <li><a href="memories.html">Memories Gallery</a></li>
+                        <li><a href="memories.html#submit-section">Share Memory</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Connect</h4>
+                    <p>Chittagong University of Engineering & Technology</p>
+                    <p>Raozan, Chittagong-4349, Bangladesh</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CUET Memories. All memories are subject to moderation.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Toast -->
+    <div class="toast" id="successToast">
+        <div class="toast-content">
+            <span class="toast-icon">✅</span>
+            <span class="toast-message" id="toastMessage">Memory submitted successfully!</span>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="js/app.js"></script>
+</body>
+</html>

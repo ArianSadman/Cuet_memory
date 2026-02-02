@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shared Memories — CUET Memories</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Specific adjustments for memories page */
+        .memories-hero {
+            padding: 8rem 0 4rem;
+            background: var(--black-pure);
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 45, 117, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h2>🎓 Echoes Of CUET</h2>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#map-section">Map</a></li>
+                <li><a href="memories.html" class="active">Memories</a></li>
+                <li><a href="index.html#about-section">About</a></li>
+                <li class="auth-links">
+                    <a href="login.html" class="btn-nav">Login</a>
+                    <a href="register.html" class="btn-nav-outline">Register</a>
+                </li>
+                <li class="user-links" style="display: none;">
+                    <a href="user-dashboard.html" class="btn-nav-outline">Dashboard</a>
+                    <button id="logoutBtn" class="btn-nav" style="background: #E74C3C; border-color: #E74C3C;">Logout</button>
+                </li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="memories-hero">
+        <div class="container">
+            <h1 class="hero-title" style="font-size: 3rem; margin-bottom: 1rem;">Shared Memories</h1>
+            <p class="hero-description" style="max-width: 700px; margin: 0 auto;">Every corner of CUET has a story. Browse through the cherished moments of our community or share your own to be preserved forever.</p>
+        </div>
+    </header>
+
+    <!-- Place Card (for viewing detail) -->
+    <div id="place-card" class="place-card hidden" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2000; bottom: auto;">
+        <button class="place-card-close" onclick="closePlaceCard()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <div id="place-card-content"></div>
+    </div>
+    <div id="modal-backdrop" class="modal-overlay" onclick="closePlaceCard()"></div>
+
+    <!-- Gallery Section -->
+    <section id="gallery-section" class="gallery-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">📸 Memory Gallery</h2>
+                <p class="section-description">Browse through cherished moments from our campus community</p>
+            </div>
+            
+            <div class="gallery-container">
+                <button class="gallery-nav gallery-prev" id="galleryPrev" aria-label="Previous">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                </button>
+                
+                <div class="gallery-track" id="galleryTrack">
+                    <!-- Memory cards will be dynamically inserted -->
+                </div>
+                
+                <button class="gallery-nav gallery-next" id="galleryNext" aria-label="Next">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Memory Submission Section (Login Required) -->
+    <section id="submit-section" class="submit-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">💭 Share Your CUET Memory</h2>
+                <p class="section-description">Your story matters. Share a moment that made CUET special for you</p>
+                <p class="login-required-note" id="loginRequiredNote">🔒 <a href="login.html" class="login-trigger">Login required</a> to share memories</p>
+            </div>
+            
+            <div class="submit-card">
+                <form id="memory-form" class="memory-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="memory-title">Memory Title</label>
+                            <input 
+                                type="text" 
+                                id="memory-title" 
+                                placeholder="Give your memory a title..."
+                                required
+                                disabled
+                            >
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="memory-place">Select Location</label>
+                            <select id="memory-place" disabled>
+                                <option value="">Choose a CUET location...</option>
+                                <option value="library">Central Library</option>
+                                <option value="zero-point">Zero Point</option>
+                                <option value="shaheed-minar">Shaheed Minar</option>
+                                <option value="tsc">TSC Area</option>
+                                <option value="cafeteria">Cafeteria</option>
+                                <option value="academic-1">Academic Building 1</option>
+                                <option value="cricket-field">Cricket Field</option>
+                                <option value="boys-hostel">Boys Hostel</option>
+                                <option value="girls-hostel">Girls Hostel</option>
+                                <option value="custom">📍 Select on Map (on Home Page)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="memory-story">Your Story</label>
+                        <textarea 
+                            id="memory-story" 
+                            rows="5" 
+                            placeholder="Share your CUET memory in detail..."
+                            required
+                            disabled
+                        ></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Upload Image (Optional)</label>
+                        <div class="file-upload-area" id="dropZone">
+                            <input 
+                                type="file" 
+                                id="memory-image" 
+                                accept="image/*"
+                                class="file-input"
+                                disabled
+                            >
+                            <div class="upload-content">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                                <span class="upload-text">Drag & drop image here or <strong>browse</strong></span>
+                                <span class="upload-hint">JPG, PNG, GIF up to 5MB</span>
+                            </div>
+                            <div class="file-preview" id="filePreview" style="display: none;">
+                                <img id="previewImage" src="" alt="Preview">
+                                <span class="file-name" id="fileName"></span>
+                                <button type="button" class="remove-file" id="removeFile">&times;</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="location-status" class="location-status">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <span id="location-text">No location selected</span>
+                    </div>
+                    
+                    <button type="submit" id="submit-btn" class="btn-submit" disabled>
+                        <span>Submit Memory for Review</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 2L11 13"></path>
+                            <path d="M22 2l-7 20-4-9-9-4 20-7z"></path>
+                        </svg>
+                    </button>
+                    
+                    <p class="form-disclaimer">📝 All submissions are reviewed by admins before appearing on the map.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>🎓 CUET Memories</h3>
+                    <p>Preserving stories, celebrating moments, connecting generations of CUETians.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#map-section">Explore Map</a></li>
+                        <li><a href="memories.html">Memories</a></li>
+                        <li><a href="index.html#about-section">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Connect</h4>
+                    <p>Chittagong University of Engineering & Technology</p>
+                    <p>Raozan, Chittagong-4349, Bangladesh</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CUET Memories. All memories are subject to moderation.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Toast -->
+    <div class="toast" id="successToast">
+        <div class="toast-content">
+            <span class="toast-icon">✅</span>
+            <span class="toast-message" id="toastMessage">Memory submitted successfully!</span>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="js/app.js"></script>
+</body>
+</html>
